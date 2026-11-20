@@ -1,3 +1,8 @@
+## Installation:
+Download `W10Wheel.NET-<version>.zip` from [Releases](https://github.com/ykon/w10wheel.net/releases), extract it and run `W10Wheel.exe`.  
+Since v2.8.0, no .NET installation is required.  
+See the README for the [SmartScreen warning](https://github.com/ykon/w10wheel.net#download) and [upgrading from 2.7.x](https://github.com/ykon/w10wheel.net#upgrading-from-27x).
+
 ## Usage:
 Settings are available in the system tray.  
 Properties file is stored in the user directory.
