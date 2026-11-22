@@ -1,6 +1,7 @@
 ## Installation:
 Download `W10Wheel.NET-<version>.zip` from [Releases](https://github.com/ykon/w10wheel.net/releases), extract it and run `W10Wheel.exe`.  
 Since v2.8.0, no .NET installation is required.  
+Since v2.9.1, the release also has `W10Wheel.NET-<version>-no-runtime.zip`, a build without the .NET runtime. It requires the [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0) (x64) to be installed, which you can then keep up to date yourself (e.g. with Microsoft Update), without waiting for a new W10Wheel when .NET has a security fix.  
 See the README for the [SmartScreen warning](https://github.com/ykon/w10wheel.net#download) and [upgrading from 2.7.x](https://github.com/ykon/w10wheel.net#upgrading-from-27x).
 
 ## Usage:
