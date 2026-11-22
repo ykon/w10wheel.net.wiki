@@ -21,6 +21,13 @@ The mouse triggers (Mouse in the Trigger page, `firstTrigger` in the properties 
 * X1DragTrigger: Press X1 and Drag. (lock-free)
 * X2DragTrigger: Press X2 and Drag. (lock-free)
 
+## Recovery:
+If W10Wheel stays in scroll mode, hold down **Escape** and click. This initializes the state and ends scroll mode (`W10Wheel.exe --sendInitState` does the same).
+
+If the mouse or the keyboard stops responding, press **Ctrl+Alt+Delete** and open the Task Manager. In most cases, this alone gives you back control; if it does not, try it a few times. If it still does not work, find W10Wheel in the Task Manager and end its process (`W10Wheel.exe --sendExit` also exits it).
+
+When W10Wheel runs together with WheelBall or similar software, it may become impossible to exit for an unknown reason. In that case, the only way is to restart Windows.
+
 ## Additional Use Notes
 
 - W10Wheel.NET, like any Windows program, is constrained by privileges and can't manipulate apps that run with higher privilege levels. In other words, in order to work in admin windows, which range from Windows Computer Management (Device Manager, Disk Management, Task Scheduler, Event Viewer, Task Manager, etc) and "How do you want to open this file?" pop-ups to any app run as administrator by the user, W10Wheel must be running as an administrator. Since v2.9.0, W10Wheel asks at startup whether to restart as administrator (UAC asks for permission), and the General page of the settings dialog has a **Restart as administrator** button. To start it as administrator automatically when you sign in, the easiest and best way is by doing the following:
