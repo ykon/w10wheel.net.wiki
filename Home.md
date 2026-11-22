@@ -4,8 +4,10 @@ Since v2.8.0, no .NET installation is required.
 See the README for the [SmartScreen warning](https://github.com/ykon/w10wheel.net#download) and [upgrading from 2.7.x](https://github.com/ykon/w10wheel.net#upgrading-from-27x).
 
 ## Usage:
-Settings are available in the system tray.  
-Properties file is stored in the user directory.
+Since v2.9.0, the settings are in a settings dialog: right-click the tray icon and choose **Settings...** (the other items of the tray menu are Pause, About and Exit; a double click on the tray icon with the left button switches Pause). A change is applied and saved at once. The pages of the dialog are General, Trigger, Scroll, Accel Table, Real Wheel Mode and VH Adjuster, and the tooltips explain each setting, with its name in the properties file.  
+The properties file is stored in the user directory (`.W10Wheel.properties` for Default). Only the settings changed in W10Wheel are written to it: the other lines (settings edited by hand, comments) are kept. After editing it while W10Wheel is running, click **Reload** in the settings dialog (or run `W10Wheel.exe --sendReloadProp`).
+
+The mouse triggers (Mouse in the Trigger page, `firstTrigger` in the properties file):
 
 * LRTrigger: Press Left to Right, or vice versa. (simultaneously)
 * LeftTrigger: Press Left to Right. (simultaneously)
@@ -21,7 +23,7 @@ Properties file is stored in the user directory.
 
 ## Additional Use Notes
 
-- W10Wheel.NET, like any Windows program, is constrained by privileges and can't manipulate apps that run with higher privilege levels. In other words, in order to work in admin windows, which range from Windows Computer Management (Device Manager, Disk Management, Task Scheduler, Event Viewer, Task Manager, etc) and "How do you want to open this file?" pop-ups to any app run as administrator by the user, W10Wheel must be running as an administrator. The easiest and best way to do this is by doing the following:
+- W10Wheel.NET, like any Windows program, is constrained by privileges and can't manipulate apps that run with higher privilege levels. In other words, in order to work in admin windows, which range from Windows Computer Management (Device Manager, Disk Management, Task Scheduler, Event Viewer, Task Manager, etc) and "How do you want to open this file?" pop-ups to any app run as administrator by the user, W10Wheel must be running as an administrator. Since v2.9.0, W10Wheel asks at startup whether to restart as administrator (UAC asks for permission), and the General page of the settings dialog has a **Restart as administrator** button. To start it as administrator automatically when you sign in, the easiest and best way is by doing the following:
 
   1. Create a shortcut to it (right-click -> Create Shortcut)
   2. Place the shortcut in the startup folder (open file explorer and enter %appdata%\Microsoft\Windows\Start Menu\Programs\Startup into the location bar and press enter, or use C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp to add it to startup for all users, then put the shortcut there)
