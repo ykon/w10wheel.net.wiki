@@ -17,10 +17,12 @@ The mouse triggers (Mouse in the Trigger page, `firstTrigger` in the properties 
 * X1Trigger: Press X1.
 * X2Trigger: Press X2.
 * LeftDragTrigger: Press Left and Drag. (lock-free)
-* RightDragTrigger: Press Right and Drag. (lock-free)
+* RightDragTrigger: Press Right and Drag. (lock-free, the default)
 * MiddleDragTrigger: Press Middle and Drag. (lock-free)
 * X1DragTrigger: Press X1 and Drag. (lock-free)
 * X2DragTrigger: Press X2 and Drag. (lock-free)
+
+The default is RightDragTrigger (RightDrag in the settings dialog): hold the right button and move to scroll, or release it without moving for a right click. Until v2.9.1 the default was LRTrigger. A trigger saved in the properties file is kept; **Reset to defaults** sets RightDrag.
 
 ## Recovery:
 If W10Wheel stays in scroll mode, hold down **Escape** and click. This initializes the state and ends scroll mode (`W10Wheel.exe --sendInitState` does the same).
