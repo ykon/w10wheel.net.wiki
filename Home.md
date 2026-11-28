@@ -5,9 +5,11 @@ Since v2.9.1, the release also has `W10Wheel.NET-<version>-no-runtime.zip`, a bu
 See the README for the [SmartScreen warning](https://github.com/ykon/w10wheel.net#download) and [upgrading from 2.7.x](https://github.com/ykon/w10wheel.net#upgrading-from-27x).
 
 ## Usage:
-Since v2.9.0, the settings are in a settings dialog: right-click the tray icon and choose **Settings...** (the other items of the tray menu are Pause, About and Exit; a double click on the tray icon with the left button switches Pause). A change is applied and saved at once. The pages of the dialog are General, Trigger, Scroll, Accel Table, Real Wheel Mode, VH Adjuster and Excluded Programs (since v2.10.0), and the tooltips explain each setting, with its name in the properties file.  
+Since v2.9.0, the settings are in a settings dialog: right-click the tray icon and choose **Settings...** (the other items of the tray menu are Remap Settings... (since v2.11.0), Pause, About and Exit; a double click on the tray icon switches Pause). A change is applied and saved at once. The pages of the dialog are General, Trigger, Scroll, Accel Table, Real Wheel Mode, VH Adjuster and Excluded Programs (since v2.10.0), and the tooltips explain each setting, with its name in the properties file.  
 The properties file is stored in the user directory (`.W10Wheel.properties` for Default). Only the settings changed in W10Wheel are written to it: the other lines (settings edited by hand, comments) are kept. After editing it while W10Wheel is running, click **Reload** in the settings dialog (or run `W10Wheel.exe --sendReloadProp`).  
 Since v2.10.0, scrolling is disabled in the programs (.exe) added in the **Excluded Programs** page: all the triggers work as the buttons and the key usually do. The window under the cursor when a trigger is pressed is judged, and a program is matched by its full path (UWP / Store apps are not supported). The list is saved beside the properties file (`.W10Wheel.exclusions` for Default, `.W10Wheel.<name>.exclusions` for the others), a full path on each line. It replaces `excludeAvast`: to exclude Avast, add `AvastUI.exe`.
+Since v2.11.0, the mouse buttons can be remapped, as X-Mouse Button Control assigns them (for example Right as Middle, or X1 as Right): choose **Remap Settings...** in the tray menu. Each button can become Left, Right, Middle, X1 (Back), X2 (Forward) or Disable (does nothing); a blank item keeps the button as it is. Unlike the other settings, the changes are saved and take effect only when you click **Apply**. Remapping works only while W10Wheel runs as administrator (the dialog offers **Restart as administrator**).  
+Left and Right must each be assigned to some button, or Apply shows an error. A button used as the Middle, X1 or X2 trigger cannot be used as Left or Right, as it scrolls; if a trigger change leaves Left or Right only on the trigger, remapping is paused until the trigger is changed back. The triggers are judged on the physical buttons: with RightDrag and Right as Middle, dragging with Right scrolls and a click without dragging sends Middle. The buttons are also replaced over excluded programs, but not the buttons sent by other software or the middle click of Send MiddleClick. The remap settings are shared by all properties and saved in `.W10Wheel.remap` in the user directory, read at startup (not by Reload).
 
 The mouse triggers (Mouse in the Trigger page, `firstTrigger` in the properties file):
 
@@ -27,6 +29,8 @@ The default is RightDragTrigger (RightDrag in the settings dialog): hold the rig
 
 ## Recovery:
 If W10Wheel stays in scroll mode, hold down **Escape** and click. This initializes the state and ends scroll mode (`W10Wheel.exe --sendInitState` does the same).
+
+In Pause (Pass Mode), the buttons are not remapped. If a wrong remap setting makes the buttons hard to use, double-click the tray icon to turn on Pause and use the original buttons.
 
 If the mouse or the keyboard stops responding, press **Ctrl+Alt+Delete** and open the Task Manager. In most cases, this alone gives you back control; if it does not, try it a few times. If it still does not work, find W10Wheel in the Task Manager and end its process (`W10Wheel.exe --sendExit` also exits it).
 
