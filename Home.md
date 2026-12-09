@@ -9,15 +9,17 @@ Since v2.9.1, the release also has `W10Wheel.NET-<version>-no-runtime.zip`, a bu
 See the README for the [SmartScreen warning](https://github.com/ykon/w10wheel.net#download) and [upgrading from 2.7.x](https://github.com/ykon/w10wheel.net#upgrading-from-27x).
 
 ## Usage:
-Since v2.9.0, the settings are in a settings dialog: right-click the tray icon and choose **Settings...** (the other items of the tray menu are Remap Settings... (since v2.11.0), Pause, About and Exit; a double click on the tray icon switches Pause). A change is applied and saved at once. The pages of the dialog are General, Trigger, Scroll, Accel Table, Real Wheel Mode, VH Adjuster, Excluded Programs (since v2.10.0) and H-Scroll Compatibility (since v2.14.0), and the tooltips explain each setting, with its name in the properties file.  
-**Pause** passes all the input as it is: since v2.13.0, the mouse and keyboard hooks are removed while it is on, and installed again when it is turned off (`W10Wheel.exe --sendPause [true|false]`, `--sendPassMode` before v2.13.0).  
-The properties file is stored in the user directory (`.W10Wheel.properties` for Default). Only the settings changed in W10Wheel are written to it: the other lines (settings edited by hand, comments) are kept. After editing it while W10Wheel is running, click **Reload** in the settings dialog (or run `W10Wheel.exe --sendReloadProp`).  
-Since v2.10.0, scrolling is disabled in the programs added in the **Excluded Programs** page: all the triggers work as the buttons and the key usually do. The window under the cursor when a trigger is pressed is judged. **Add from Window...** (since v2.12.0) lists the open windows and adds the program of the one chosen: a UWP app (such as Calculator or Settings) or a packaged app (such as the Notepad of Windows 11) by its ID (AUMID), so it stays excluded after the app is updated, and another program by the full path of its .exe. Since v2.13.0, the list of the open windows can be narrowed by typing in **Filter** (by the title, the program or the path), and shows the path or AUMID to be added for the window chosen. **Browse...** adds a program (.exe) by its full path. An entry that is not found (an uninstalled app, or a program moved to another folder by an update) has a warning icon. The list is saved beside the properties file (`.W10Wheel.exclusions` for Default, `.W10Wheel.<name>.exclusions` for the others), a full path or `aumid:<AUMID>` on each line. It replaces `excludeAvast`: to exclude Avast, add `AvastUI.exe`.  
-Since v2.14.0, the horizontal scroll also works in programs that do not scroll with the horizontal wheel, such as the file list of Explorer: in the programs added in the **H-Scroll Compatibility** page, W10Wheel scrolls the horizontal scroll bar of the window under the cursor (when the scroll starts) instead. Explorer is in the list by default, and the list is used when Horizontal Scroll is enabled. In a window where no horizontal scroll bar is found, or more than one (such as a window with several panes), the horizontal wheel is sent as before. The amount scrolled follows the Windows setting for the horizontal wheel (the characters scrolled at a time). Programs are added and removed as in Excluded Programs, and the list is saved beside the properties file (`.W10Wheel.hscroll` for Default, `.W10Wheel.<name>.hscroll` for the others).  
-Since v2.15.0, Real Wheel Mode can play a click for each notch of the vertical wheel, like the notches of a real wheel: check **Notch Sound** in the Real Wheel Mode page, and choose the sound (Ratchet, Click or Plastic) and its volume there (`notchSound`, `notchSoundType` and `notchSoundVolume` in the properties file). A change of them plays the sound once. It is off by default.  
-Since v2.11.0, the mouse buttons can be remapped, as X-Mouse Button Control assigns them (for example Right as Middle, or X1 as Right): choose **Remap Settings...** in the tray menu. Each button can become Left, Right, Middle, X1 (Back), X2 (Forward) or Disable (does nothing); a blank item keeps the button as it is. Unlike the other settings, the changes are saved and take effect only when you click **Apply**. Remapping works only while W10Wheel runs as administrator (the dialog offers **Restart as administrator**).  
-Left and Right must each be assigned to some button, or Apply shows an error. A button used as the Middle, X1 or X2 trigger cannot be used as Left or Right, as it scrolls; if a trigger change leaves Left or Right only on the trigger, remapping is paused until the trigger is changed back. The triggers are judged on the physical buttons: with RightDrag and Right as Middle, dragging with Right scrolls and a click without dragging sends Middle. The buttons are also replaced over excluded programs, but not the buttons sent by other software or the middle click of Send MiddleClick. The remap settings are shared by all properties and saved in `.W10Wheel.remap` in the user directory, read at startup (not by Reload).
 
+### Settings (since v2.9.0)
+Right-click the tray icon and choose **Settings...** to open the settings dialog. A change is applied and saved at once.
+
+The pages of the dialog are General, Trigger, Scroll, Accel Table, Real Wheel Mode, VH Adjuster, Excluded Programs and H-Scroll Compatibility. The tooltips explain each setting, with its name in the properties file.
+
+The other items of the tray menu are Remap Settings..., Pause, About and Exit. A double click on the tray icon switches Pause.
+
+The properties file is stored in the user directory (`.W10Wheel.properties` for Default). Only the settings changed in W10Wheel are written to it: the other lines (settings edited by hand, comments) are kept. After editing it while W10Wheel is running, click **Reload** in the settings dialog (or run `W10Wheel.exe --sendReloadProp`).
+
+### Triggers
 The mouse triggers (Mouse in the Trigger page, `firstTrigger` in the properties file):
 
 * LRTrigger: Press Left to Right, or vice versa. (simultaneously)
@@ -33,6 +35,43 @@ The mouse triggers (Mouse in the Trigger page, `firstTrigger` in the properties 
 * X2DragTrigger: Press X2 and Drag. (lock-free)
 
 The default is RightDragTrigger (RightDrag in the settings dialog): hold the right button and move to scroll, or release it without moving for a right click.
+
+**Drag threshold** (since v2.17.0): a Drag trigger can ignore a small move. Set it in the Trigger page (`dragThreshold` in the properties file, 0 - 500 pixels). A move up to it does not scroll, and releasing the button sends a click (so does a move outward from an edge of the screen). This helps when the slight drift of a pointing stick (a TrackPoint, for example) turns clicks into drags. It is 0 by default: any move is a drag, as before.
+
+### Pause
+**Pause** passes all the input as it is: the mouse and keyboard hooks are removed while it is on, and installed again when it is turned off (since v2.13.0). Switch it in the tray menu, by a double click on the tray icon, or with `W10Wheel.exe --sendPause [true|false]` (`--sendPassMode` before v2.13.0).
+
+### Excluded Programs (since v2.10.0)
+Scrolling is disabled in the programs added in the **Excluded Programs** page: all the triggers work as the buttons and the key usually do. The window under the cursor when a trigger is pressed is judged.
+
+* **Add from Window...** (since v2.12.0) lists the open windows and adds the program of the one chosen. A UWP app (such as Calculator or Settings) or a packaged app (such as the Notepad of Windows 11) is added by its ID (AUMID), so it stays excluded after the app is updated; another program by the full path of its .exe.
+* The list of the open windows can be narrowed by typing in **Filter** (by the title, the program or the path), and shows the path or AUMID to be added for the window chosen (since v2.13.0).
+* **Browse...** adds a program (.exe) by its full path.
+* An entry that is not found (an uninstalled app, or a program moved to another folder by an update) has a warning icon.
+
+The list is saved beside the properties file (`.W10Wheel.exclusions` for Default, `.W10Wheel.<name>.exclusions` for the others), a full path or `aumid:<AUMID>` on each line. It replaces `excludeAvast`: to exclude Avast, add `AvastUI.exe`.
+
+### H-Scroll Compatibility (since v2.14.0)
+The horizontal scroll also works in programs that do not scroll with the horizontal wheel, such as the file list of Explorer: in the programs added in the **H-Scroll Compatibility** page, W10Wheel scrolls the horizontal scroll bar of the window under the cursor (when the scroll starts) instead.
+
+* Explorer is in the list by default, and the list is used when Horizontal Scroll is enabled.
+* In a window where no horizontal scroll bar is found, or more than one (such as a window with several panes), the horizontal wheel is sent as before.
+* The amount scrolled follows the Windows setting for the horizontal wheel (the characters scrolled at a time).
+* Programs are added and removed as in Excluded Programs, and the list is saved beside the properties file (`.W10Wheel.hscroll` for Default, `.W10Wheel.<name>.hscroll` for the others).
+
+### Notch Sound (since v2.15.0)
+Real Wheel Mode can play a click for each notch of the vertical wheel, like the notches of a real wheel: check **Notch Sound** in the Real Wheel Mode page, and choose the sound (Ratchet, Click or Plastic) and its volume there (`notchSound`, `notchSoundType` and `notchSoundVolume` in the properties file). A change of them plays the sound once. It is off by default.
+
+### Button Remapping (since v2.11.0)
+The mouse buttons can be remapped, as X-Mouse Button Control assigns them (for example Right as Middle, or X1 as Right): choose **Remap Settings...** in the tray menu. Each button can become Left, Right, Middle, X1 (Back), X2 (Forward) or Disable (does nothing); a blank item keeps the button as it is.
+
+* Unlike the other settings, the changes are saved and take effect only when you click **Apply**.
+* Remapping works only while W10Wheel runs as administrator (the dialog offers **Restart as administrator**).
+* Left and Right must each be assigned to some button, or Apply shows an error.
+* A button used as the Middle, X1 or X2 trigger cannot be used as Left or Right, as it scrolls; if a trigger change leaves Left or Right only on the trigger, remapping is paused until the trigger is changed back.
+* The triggers are judged on the physical buttons: with RightDrag and Right as Middle, dragging with Right scrolls and a click without dragging sends Middle.
+* The buttons are also replaced over excluded programs, but not the buttons sent by other software or the middle click of Send MiddleClick.
+* The remap settings are shared by all properties and saved in `.W10Wheel.remap` in the user directory, read at startup (not by Reload).
 
 ## Recovery:
 If W10Wheel stays in scroll mode, hold down **Escape** and click. This initializes the state and ends scroll mode (`W10Wheel.exe --sendInitState` does the same).
