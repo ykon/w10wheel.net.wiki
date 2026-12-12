@@ -49,7 +49,7 @@ A tool that also hooks the mouse, such as X-Mouse Button Control, gets the input
 **PowerToys Grab and Move** (Alt + left drag moves a window, Alt + right drag resizes it) clashes with the LeftDrag and RightDrag triggers while W10Wheel gets the input first. Either of these lets you use it (since v2.18.0):
 
 1. Check Alt in **Not with**, and in PowerToys turn off "Prevent Alt from activating the window menu after a drag or resize operation" (under "Activation modifier key" in "Behavior"). Some programs then show their window menu when Alt is released. This does not work when the modifier key of Grab and Move is Win, nor when the button is remapped.
-2. Turn off **Install the hooks again after a resume or an unlock**, and after W10Wheel starts, turn Grab and Move off and on again in PowerToys (its hook then comes first). Do this again after turning Pause off.
+2. Turn off **Install the hooks again after a resume or an unlock**, and start PowerToys after W10Wheel (with a delay in Task Scheduler, for example), or turn Grab and Move off and on again in PowerToys after W10Wheel starts (its hook then comes first). After turning Pause off, turn Grab and Move off and on again.
 
 ### Excluded Programs (since v2.10.0)
 Scrolling is disabled in the programs added in the **Excluded Programs** page: all the triggers work as the buttons and the key usually do. The window under the cursor when a trigger is pressed is judged.
