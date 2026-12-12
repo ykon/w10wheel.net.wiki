@@ -38,8 +38,18 @@ The default is RightDragTrigger (RightDrag in the settings dialog): hold the rig
 
 **Drag threshold** (since v2.17.0): a Drag trigger can ignore a small move. Set it in the Trigger page (`dragThreshold` in the properties file, 0 - 500 pixels). A move up to it does not scroll, and releasing the button sends a click (so does a move outward from an edge of the screen). This helps when the slight drift of a pointing stick (a TrackPoint, for example) turns clicks into drags. It is 0 by default: any move is a drag, as before.
 
+**Not with** (since v2.18.0): a Drag trigger pressed while holding a key checked in **Not with** of the Trigger page (Shift, Ctrl, Alt, Win; `ignoreDragWithShift`, `ignoreDragWithCtrl`, `ignoreDragWithAlt` and `ignoreDragWithWin` in the properties file) does not scroll: the button works as it is (as remapped, if Button Remapping changes it). This lets you use Alt + right drag and the like of another tool with a Drag trigger. All are off by default.
+
 ### Pause
 **Pause** passes all the input as it is: the mouse and keyboard hooks are removed while it is on, and installed again when it is turned off (since v2.13.0). Switch it in the tray menu, by a double click on the tray icon, or with `W10Wheel.exe --sendPause [true|false]` (`--sendPassMode` before v2.13.0).
+
+### Other mouse tools
+A tool that also hooks the mouse, such as X-Mouse Button Control, gets the input before W10Wheel when it installs its hook after W10Wheel. Then the mouse triggers may stop working, as its remapped buttons reach W10Wheel as input from another program, which W10Wheel ignores. By default, W10Wheel installs its hooks again after a resume from sleep or an unlock (since v2.10.1), so it gets the input first again. Since v2.18.0, turn off **Install the hooks again after a resume or an unlock** in the General page (`reinstallHooks` in the properties file) to let a tool started after W10Wheel stay ahead. Turning Pause on and off also installs the hooks again.
+
+**PowerToys Grab and Move** (Alt + left drag moves a window, Alt + right drag resizes it) clashes with the LeftDrag and RightDrag triggers while W10Wheel gets the input first. Either of these lets you use it (since v2.18.0):
+
+1. Check Alt in **Not with**, and in PowerToys turn off "Prevent Alt from activating the window menu after a drag or resize operation" (under "Activation modifier key" in "Behavior"). Some programs then show their window menu when Alt is released. This does not work when the modifier key of Grab and Move is Win, nor when the button is remapped.
+2. Turn off **Install the hooks again after a resume or an unlock**, and after W10Wheel starts, turn Grab and Move off and on again in PowerToys (its hook then comes first). Do this again after turning Pause off.
 
 ### Excluded Programs (since v2.10.0)
 Scrolling is disabled in the programs added in the **Excluded Programs** page: all the triggers work as the buttons and the key usually do. The window under the cursor when a trigger is pressed is judged.
