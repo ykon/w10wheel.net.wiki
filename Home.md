@@ -1,7 +1,7 @@
 ## Installation:
 Download one of these from [Releases](https://github.com/ykon/w10wheel.net/releases):
 
-* `W10Wheel.NET-<version>-setup.exe` (since v2.16.0): the installer. It installs W10Wheel.NET in Program Files and adds it to the Start menu (administrator rights required). To update, run the new `setup.exe` (a running W10Wheel, the zip too, is closed). If you registered the auto start from the zip, run the installed W10Wheel as administrator and register it again in the General page (the old registration is replaced). Uninstall it from Settings > Apps: the auto start registered by W10Wheel is removed too, and the properties files stay in the user directory.
+* `W10Wheel.NET-<version>-setup.exe` (since v2.16.0): the installer. It installs W10Wheel.NET in Program Files and adds it to the Start menu (administrator rights required). To update, run the new `setup.exe` (a running W10Wheel, the zip too, is closed). If you registered the auto start from the zip, run the installed W10Wheel as administrator and turn the auto start on in the General page (the old registration is replaced). Uninstall it from Settings > Apps: the auto start registered by W10Wheel is removed too, and the properties files stay in the user directory.
 * `W10Wheel.NET-<version>.zip`: extract it and run `W10Wheel.exe`.
 
 Since v2.8.0, no .NET installation is required.  
@@ -13,7 +13,7 @@ See the README for the [SmartScreen warning](https://github.com/ykon/w10wheel.ne
 ### Settings (since v2.9.0)
 Right-click the tray icon and choose **Settings...** to open the settings dialog. A change is applied and saved at once.
 
-The pages of the dialog are General, Trigger, Scroll, Accel Table, Real Wheel Mode, VH Adjuster, Excluded Programs and H-Scroll Compatibility. The tooltips explain each setting, with its name in the properties file.
+The pages of the dialog are General, Trigger, Scroll, Accel Table, Real Wheel Mode, VH Adjuster, Excluded Programs, H-Scroll Compatibility and About. Each setting is shown with its explanation; hold the mouse over a switch, a number and the like to see its name in the properties file. The dialog can be resized (since v2.19.0).
 
 The other items of the tray menu are Remap Settings..., Pause, About and Exit. A double click on the tray icon switches Pause.
 
@@ -69,8 +69,14 @@ The horizontal scroll also works in programs that do not scroll with the horizon
 * The amount scrolled follows the Windows setting for the horizontal wheel (the characters scrolled at a time).
 * Programs are added and removed as in Excluded Programs, and the list is saved beside the properties file (`.W10Wheel.hscroll` for Default, `.W10Wheel.<name>.hscroll` for the others).
 
+### Custom Table (since v2.19.0)
+The acceleration can use a table of your own: click **Edit...** in the Accel Table page and enter the thresholds of the move and the multiplier of each, starting from a copy of another table if you like (**Copy from**). **OK** saves the table and chooses it (`customAccelTable`, `customAccelThreshold` and `customAccelMultiplier` in the properties file).
+
+* The thresholds are numbers of 0 or more in ascending order, the multipliers numbers of 0 or more.
+* **Custom Table** is then chosen among the other tables. **Reset to defaults** keeps its numbers.
+
 ### Notch Sound (since v2.15.0)
-Real Wheel Mode can play a click for each notch of the vertical wheel, like the notches of a real wheel: check **Notch Sound** in the Real Wheel Mode page, and choose the sound (Ratchet, Click or Plastic) and its volume there (`notchSound`, `notchSoundType` and `notchSoundVolume` in the properties file). A change of them plays the sound once. It is off by default.
+Real Wheel Mode can play a click for each notch of the vertical wheel, like the notches of a real wheel: turn **Notch Sound** on in the Real Wheel Mode page, and choose the sound (Ratchet, Click or Plastic) and its volume there (`notchSound`, `notchSoundType` and `notchSoundVolume` in the properties file). A change of them plays the sound once. It is off by default.
 
 ### Button Remapping (since v2.11.0)
 The mouse buttons can be remapped, as X-Mouse Button Control assigns them (for example Right as Middle, or X1 as Right): choose **Remap Settings...** in the tray menu. Each button can become Left, Right, Middle, X1 (Back), X2 (Forward) or Disable (does nothing); a blank item keeps the button as it is.
@@ -94,7 +100,7 @@ When W10Wheel runs together with WheelBall or similar software, it may become im
 
 ## Additional Use Notes
 
-- W10Wheel.NET, like any Windows program, is constrained by privileges and can't manipulate apps that run with higher privilege levels. In other words, in order to work in admin windows, which range from Windows Computer Management (Device Manager, Disk Management, Task Scheduler, Event Viewer, Task Manager, etc) and "How do you want to open this file?" pop-ups to any app run as administrator by the user, W10Wheel must be running as an administrator. Since v2.9.0, W10Wheel asks at startup whether to restart as administrator (UAC asks for permission), and the General page of the settings dialog has a **Restart as administrator** button. Since v2.16.0, it can start as administrator automatically when you sign in: click **Register** of **Auto start** in the General page (while W10Wheel runs as administrator). This registers a task of Task Scheduler, which starts W10Wheel without the confirmation of UAC. As W10Wheel cannot run twice, the other auto starts of W10Wheel that are found (such as a shortcut in the Startup folder or a Run value of the registry) are offered to be deleted first. **Unregister** deletes the task. As it starts without the confirmation of UAC, a folder that only administrators can change, such as Program Files (where the installer puts it), is recommended for `W10Wheel.exe`.
+- W10Wheel.NET, like any Windows program, is constrained by privileges and can't manipulate apps that run with higher privilege levels. In other words, in order to work in admin windows, which range from Windows Computer Management (Device Manager, Disk Management, Task Scheduler, Event Viewer, Task Manager, etc) and "How do you want to open this file?" pop-ups to any app run as administrator by the user, W10Wheel must be running as an administrator. Since v2.9.0, W10Wheel asks at startup whether to restart as administrator (UAC asks for permission), and the General page of the settings dialog has a **Restart as administrator** button. Since v2.16.0, it can start as administrator automatically when you sign in: turn **Auto start** on in the General page (while W10Wheel runs as administrator). This registers a task of Task Scheduler, which starts W10Wheel without the confirmation of UAC. As W10Wheel cannot run twice, the other auto starts of W10Wheel that are found (such as a shortcut in the Startup folder or a Run value of the registry) are offered to be deleted first. Turning it off deletes the task. As it starts without the confirmation of UAC, a folder that only administrators can change, such as Program Files (where the installer puts it), is recommended for `W10Wheel.exe`.
 
 - Browsers have an "autoscroll" feature that can cause unexpected and unwanted behavior when scrolling with the middle mouse button (MMB). With this enabled, if the MMB is pressed while the cursor is _completely_ still, it will activate a fast scrolling method which can be difficult to control and can't be deactivated unless the MMB is pressed while the cursor is again _completely_ still (which can be difficult sometimes due to TrackPoint drift). To disable this in Firefox and its forks, depending on the version, go into Options > General > Scroll down to "Browsing" section > uncheck "use autoscrolling" or Options > Advanced > General > uncheck "Use autoscrolling." In Chrome/Brave/Vivaldi use the ["No smooth scroll 2"](https://chrome.google.com/webstore/detail/no-smooth-scroll-2/hmnphcnjmmddnocmhmdmlgbdkabcccho) extension (no need to activate it and it doesn't have any settings, but note extensions don't work on the store page, so switch to another tab _and reload it_ to test).
 
