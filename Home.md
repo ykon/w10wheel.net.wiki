@@ -13,7 +13,7 @@ See the README for the [SmartScreen warning](https://github.com/ykon/w10wheel.ne
 ### Settings (since v2.9.0)
 Right-click the tray icon and choose **Settings...** to open the settings dialog. A change is applied and saved at once.
 
-The pages of the dialog are General, Trigger, Scroll, Accel Table, Real Wheel Mode, VH Adjuster, Excluded Programs, H-Scroll Compatibility and About. Each setting is shown with its explanation; hold the mouse over a switch, a number and the like to see its name in the properties file. The dialog can be resized (since v2.19.0).
+The pages of the dialog are General, Trigger, Scroll, Accel Table, Real Wheel Mode, VH Adjuster, Excluded Programs, H-Scroll Compatibility and About. Each setting is shown with its explanation; hold the mouse over a switch, a number and the like to see its name in the properties file. The dialog can be resized (since v2.19.0). Type in the box at the top left to find a setting by its name, its explanation or its name in the properties file (Ctrl+F goes to the box, Esc ends the search; since v2.19.1).
 
 The other items of the tray menu are Remap Settings..., Pause, About and Exit. A double click on the tray icon switches Pause.
 
