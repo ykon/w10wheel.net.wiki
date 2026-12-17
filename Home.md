@@ -13,7 +13,7 @@ See the README for the [SmartScreen warning](https://github.com/ykon/w10wheel.ne
 ### Settings (since v2.9.0)
 Right-click the tray icon and choose **Settings...** to open the settings dialog. A change is applied and saved at once.
 
-The pages of the dialog are General, Trigger, Scroll, Accel Table, Real Wheel Mode, VH Adjuster, Excluded Programs, H-Scroll Compatibility and About. Each setting is shown with its explanation; hold the mouse over a switch, a number and the like to see its name in the properties file. The dialog can be resized (since v2.19.0). Type in the box at the top left to find a setting by its name, its explanation or its name in the properties file (Ctrl+F goes to the box, Esc ends the search; since v2.19.1).
+The pages of the dialog are General, Trigger, Scroll, Accel Table, Real Wheel Mode, VH Adjuster, Excluded Programs, H-Scroll Compatibility and About. Each setting is shown with its explanation; hold the mouse over a switch, a number and the like to see its name in the properties file. The dialog can be resized (since v2.19.0). Type in the box at the top left to find a setting by its name, its explanation or its name in the properties file (Ctrl+F goes to the box, Esc ends the search; since v2.19.1). A setting that has no use with the current choices is not shown (since v2.19.3): Dragged Lock, for example, appears when a drag trigger is chosen.
 
 The other items of the tray menu are Remap Settings..., Pause, About and Exit. A double click on the tray icon switches Pause.
 
@@ -36,7 +36,7 @@ The mouse triggers (Mouse in the Trigger page, `firstTrigger` in the properties 
 
 The default is RightDragTrigger (RightDrag in the settings dialog): hold the right button and move to scroll, or release it without moving for a right click.
 
-**Drag threshold** (since v2.17.0): a Drag trigger can ignore a small move. Set it in the Trigger page (`dragThreshold` in the properties file, 0 - 500 pixels). A move up to it does not scroll, and releasing the button sends a click (so does a move outward from an edge of the screen). This helps when the slight drift of a pointing stick (a TrackPoint, for example) turns clicks into drags. It is 0 by default: any move is a drag, as before.
+**Drag threshold** (since v2.17.0): a Drag trigger can ignore a small move. Set it in the Trigger page (`dragThreshold` in the properties file, 0 - 500 pixels). A move up to it does not scroll, and releasing the button sends a click (so does a move outward from an edge of the screen). This helps when the slight drift of a pointing stick (a TrackPoint, for example) turns clicks into drags. It is 0 by default: any move is a drag, as before. With LeftDrag, 3 or more is recommended: at 0, a left click is lost if the mouse moves even slightly.
 
 **Not with** (since v2.18.0): a Drag trigger pressed while holding a key checked in **Not with** of the Trigger page (Shift, Ctrl, Alt, Win; `ignoreDragWithShift`, `ignoreDragWithCtrl`, `ignoreDragWithAlt` and `ignoreDragWithWin` in the properties file) does not scroll: the button works as it is (as remapped, if Button Remapping changes it). This lets you use Alt + right drag and the like of another tool with a Drag trigger. All are off by default.
 
