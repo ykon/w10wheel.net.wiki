@@ -33,8 +33,14 @@ The mouse triggers (Mouse in the Trigger page, `firstTrigger` in the properties 
 * MiddleDragTrigger: Press Middle and Drag. (lock-free)
 * X1DragTrigger: Press X1 and Drag. (lock-free)
 * X2DragTrigger: Press X2 and Drag. (lock-free)
+* LX1Trigger: Press Left to X1, or vice versa. (simultaneously, since v2.20.0)
+* LX2Trigger: Press Left to X2, or vice versa. (simultaneously, since v2.20.0)
+* RX1Trigger: Press Right to X1, or vice versa. (simultaneously, since v2.20.0)
+* RX2Trigger: Press Right to X2, or vice versa. (simultaneously, since v2.20.0)
 
 The default is RightDragTrigger (RightDrag in the settings dialog): hold the right button and move to scroll, or release it without moving for a right click.
+
+With LX1 and LX2 a right click is not delayed, and with RX1 and RX2 a left click is not delayed (LR delays both, as it waits for the other button). Some trackballs switch to a slow mode when Right and X2 are held down together for a while. In that case, release them soon to lock the scroll mode (`scrollLocktime`), or choose another trigger than RX2.
 
 **Drag threshold** (since v2.17.0): a Drag trigger can ignore a small move. Set it in the Trigger page (`dragThreshold` in the properties file, 0 - 500 pixels). A move up to it does not scroll, and releasing the button sends a click (so does a move outward from an edge of the screen). This helps when the slight drift of a pointing stick (a TrackPoint, for example) turns clicks into drags. It is 0 by default: any move is a drag, as before. With LeftDrag, 3 or more is recommended: at 0, a left click is lost if the mouse moves even slightly.
 
